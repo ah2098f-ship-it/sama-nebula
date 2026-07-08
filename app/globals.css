@@ -1,0 +1,49 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-cosmic text-lunar antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-cosmic; }
+  ::-webkit-scrollbar-thumb { @apply bg-nebula rounded-full; }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-glass bg-white/5 border border-white/10 shadow-2xl;
+  }
+  .glass-glow {
+    @apply glass relative overflow-hidden;
+  }
+  .glass-glow::before {
+    content: '';
+    @apply absolute -inset-1 bg-gradient-to-r from-nebula via-baghdad to-ashur opacity-20 blur-2xl animate-glow;
+  }
+  .nebula-text {
+    @apply bg-gradient-to-r from-nebula via-baghdad to-ashur bg-clip-text text-transparent;
+  }
+  .card-3d {
+    @apply transition-all duration-500 hover:scale-[1.02] hover:rotate-1;
+    perspective: 1000px;
+  }
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-nebula/20;
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+  .badge-gold {
+    @apply bg-gradient-to-r from-gold/20 to-baghdad/20 border border-gold/30 text-gold;
+  }
+  .badge-premium {
+    @apply bg-gradient-to-r from-ruby/20 to-nebula/20 border border-ruby/30 text-ruby;
+  }
+}
